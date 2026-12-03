@@ -1,0 +1,43 @@
+Def: a pg language which build up on js.a superset of js.it contain all feature provided by js with some extra feature. 
+Less Error prone with More clean code and faster. 
+
+Problem->Cannot executed directly by js runtime like browser.
+
+Typescript->Pg language+ Compiler. what it do?
+
+  Typescript Code----(run and compile)---->js Code(which can be run and compile by browser)
+
+*** then the question arise how ts give us the new feature which is not in js and at then end give regular js code???
+  Typescript Code----(run and compile)---->js Code(which can be run and compile by browser).
+  but ts compiler compile the same ts code with new feature to js code using the existing available feature of js.But we can write a code in ts using its new feature in nice and simple way but when it gets compiled to js then the same code will have complex js logic and syntax. So there is no magic.
+
+
+Typescript is strongly typed.. For a variable a fixed type.
+
+////Example
+  let val:number =100; (number type assigned)
+
+  val="i have go";//Error 
+  ( type already assigned but js will not show any error. in this ts act more like c++ or C. strongly typed.)
+
+then what helps us in this strongly typed? it helps to identify and fixed any error in earlier stage of identify.How?
+
+// a js code..
+ function add(num1,num2) return num1+num2;
+ add('3','5');
+ //output 35..--->because it concatenate the number.
+
+//in ts..code..
+
+   function add(num1:number,num2:number)return num1+num2;
+ add('3','5');//error(type mismatch.. maybe we must have to pass only numeric value to this function but we can pass something else , in js it will work fine, which mainly cause error in a production code. but ts will handle it perfectly)
+ add(3,5)//output:8
+
+ advantage..
+
+ 1. clean and easier and faster code.
+ 2. strongly typed , allow us to track and fixed bux in early stage.
+ 3. highly configureable.
+ 4. meta feature like decorator.
+
+

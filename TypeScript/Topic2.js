@@ -63,4 +63,40 @@ console.log(Boolean("")); // false
 console.log(Boolean("Hello")); // true
 console.log(Boolean([])); // true
 console.log(Boolean({})); // true
+// Object      -> in TS
+//Object creation->Metod-1
+let obj = {
+    name: 'kris',
+    age: 30
+};
+obj = { name: 'Arjun', age: 50 };
+//obj={name:'Arjun',age:50,gender:'neon'}-->Error: Object literal may only specify known properties, and 'gender' does not exist in type '{ name: string; age: number; }'.
+/*
+  why this error?
+  ts a object ta mainly akta object type variable a convert kore fele.
+
+  let obj: {
+    name: string;
+    age: number;
+   }
+
+   Explicitly typed , so we can not add any new type of variable in the object. it do type inference.
+
+*/
+//Object creation->Metod-2
+let obj2 = {
+    name: 'kris',
+    age: 30
+};
+obj2 = { name: 'arjunaka', age: 50 };
+obj2 = {}; //No error. same goes for let obj2:object->it doesnot explicitly 
+//Object creation->Metod-3
+let Obj;
+//THis is explicitly typed. we only can have this two property, and must use it with the data type,.
+//In ts we cannot access a property which does not exist in the object. it give an error , but in js it does not give an error.
+// we can access it by -
+console.log(obj.name);
+console.log(obj["age"]);
+//Optional Property- we can also assign optional Property . if a we want a property which maybe should not exist all time, in that case we can use optional chaining.
+let user;
 export {};

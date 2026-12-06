@@ -7,6 +7,9 @@
         4.Object
         5.Array
         6.Tuple
+        7.enum
+        8.any
+        9.union
   
 */
 
@@ -249,4 +252,113 @@ const response = getResponse();
 console.log(response[0]); // 200
 console.log(response[1]); // Success
 
+
+/* 
+  Enum:- used to define a set of named Constants.
+  BY default the value is starting from 0. the value of a constant is (if not explicitly assigned) the next value of previous constant.
+*/
+
+enum Roles {
+   Principle,//Name Constant ->By default value is 0.
+   teacher,//Name Constant ->By default value is 1.
+   student,//Name Constant ->By default value is 2.
+   user//Name Constant ->By default value is 3.
+}
+
+//One Ue Case
+let users={
+    name:'Kartik',
+    age:'Infinity',
+    role:Roles.Principle
+}
+function allowedPrinciple(){
+    if(users.role==Roles.Principle)console.log('Now i am the Principle');
+        else console.log('I am nothing But a dumb');
+}
+
+allowedPrinciple();
+
+//another Similar
+enum PaymentStatus {
+  Pending = "PENDING",
+  Success = "SUCCESS",
+  Failed = "FAILED"
+}
+
+function processPayment(status: PaymentStatus): void {
+  if (status === PaymentStatus.Success) {
+    console.log("Payment completed!");
+  } else if (status === PaymentStatus.Pending) {
+    console.log("Payment is processing...");
+  } else {
+    console.log("Payment failed!");
+  }
+}
+
+processPayment(PaymentStatus.Success);
+
+/*
+  any: any is a type that disable type checker in ts. A variable declare as any,can be use to store any type of value without showing type error. Mainly it disable all type of ts advantage in type checking. SO if there is no way except using any type , only in that case we should use any type.
+
+*/
+
+let anyUser:any;
+
+anyUser=30;//storing numeric value.
+anyUser=['ami',30,40,true]//Now we use the same variable for store array.
+
+//Mainly in this case ts variable act like js variable.Normally, TypeScript checks whether a variable receives the correct type. But any removes that restriction.
+
+
+
+/*
+  union: In ts union type variable can hold multiple type.
+  Sign->|  
+*/
+
+let uValue: string|number;
+
+uValue='Ok';
+uValue=123;
+
+//uValue=true->>give an error cause Error: Type 'boolean' is not assignable to type 'string | number'.
+
+//THis uValue can store a string or number.
+
+let uuValue: string|number|(string|boolean)[];
+
+uuValue='tata';
+uuValue=344;
+uuValue=['rahim','karim',true];
+
+//uuValue=['rahim','karim',true,14];->Result an error cause Error: Type 'number' is not assignable to type 'string | boolean'.
+
+//we can use union in function
+
+function printId(id: string | number) {
+  console.log(id);
+}
+
+printId("ABC123"); // Valid
+printId(101);      // Valid
+//printId(true);     // Error
+
+/*
+  But we cannot applied every build in function of a type in a variable which consist multiple type. in that case first we have to cheak the type.
+*/
+
+function printId2(id: string | number) {
+  // id.toUpperCase(); // Error->Because id can be string or number. Though toUppercase is right for string but not for number. And in compile time it does not know which type is pass.
+
+  if (typeof id === "string") {
+    console.log(id.toUpperCase());
+  } 
+  else {
+    console.log(id.toFixed(2));
+  }
+
+}
+
+printId2("hello"); // HELLO
+printId2(25.567);  // 25.57
 export{}
